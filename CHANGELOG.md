@@ -10,7 +10,7 @@
   SQLite WORM 审计链（trigger + 哈希链 + `verify()`）。
 - `src/nova_ndd/adapters/`：`SignalSource` 协议 + `MockSource` + `Heartbeat` + ≤100ms 降级到 IDD。
 - `src/nova_ndd/integrations/`：真实生态仓注册表；三个未立项仓列为保留名、禁止成为依赖。
-- CLI：`demo` / `gate-check` / `law-check` / `verify`；`tests/` 97 条；`scripts/check_all.py` 20 项
+- CLI：`demo` / `gate-check` / `law-check` / `verify`；`tests/` 97 条；`scripts/check_all.py` 21 项（20 静态 + 全量 pytest）
   （含**法源链 ↔ 代码枚举**校验）；CI + pre-commit 双挂载。
 
 ### 🔧 修正（原件失实）
@@ -32,6 +32,18 @@
 ### ✅ 复核
 - pytest **97 passed** · `check_all` **21/21 ALL GREEN**（`--fast` 20/20）· `ruff` 全净 ·
   `mypy strict` 17 文件零问题 · CLI demo 全链路 exit=0（G1/G4/G8 + 消歧 + 降级 + 审计校验）。
+
+### 🔧 T75 环境校准（2026-12-09 21:1x · 只追加、不回改）
+- `pip install mypy` 报 `ImportError: cannot import name 'cli'` → 根因 **pip 版本混装**：
+  代码/metadata 为 conda 原配 26.2.2（入口 `main`），`Scripts/pip*.exe` 却是 26.3 launcher（入口 `cli`），
+  且 `pip-26.3.dist-info` 残留；`python -m pip` 可作修复入口（坑位 98）。
+- 修法 `python -m pip install --ignore-installed --no-deps pip==26.2.2`（覆盖写、不卸载）
+  → 三个 launcher 统一回 `import main`；26.3 dist-info 改名 `.bak` 归档（不删）；
+  `pip check` 无破损、`importlib.metadata.version("pip")` 唯一。
+- **mypy 2.4.1 正式装入环境**（用户原命令 `pip.exe install mypy` 已可用）；`[dev]` extra `mypy>=1.13` 满足。
+- 环境内 mypy 重跑复核：strict **17 文件 Success** · pytest **97 passed** · `check_all` **21/21** ·
+  ruff 全净 · CLI 3/3 · 证据脚本通过。T74 记载的「临时目录安装、未污染 conda」为当时事实，逐字保留。
+- 边界：**零** commit / push / tag / PyPI；`nova-ndd` 源码与测试零改动。
 
 ### ⚠️ 边界
 - **零** commit / push / tag / PyPI；`__version__` 仍 `0.1.0`（升 `0.2.0` 属发布决策，须明示）。

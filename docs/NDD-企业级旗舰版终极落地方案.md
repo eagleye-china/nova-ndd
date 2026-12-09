@@ -596,6 +596,35 @@ fa5487ddf38f634d   21944 B   docs/NDD-企业级旗舰版最终落地实施方案
 - 未做：真机硬件适配与阈值标定、PostgreSQL/Merkle 锚定、`nova-gate` 独立服务、Agent 实装、L5 反馈 GUI。
 - 本机 conda 环境**未改动**（mypy 以临时目录安装验证）；PySide6 仍 6.12.1 / 地板 `>=6.12.0`（工作区 T72 口径）。
 
+
+### 13.5 T75 环境与验证口径校准（2026-12-09 21:1x · 只追加、不回改）
+
+用户执行 `pip install mypy` 触发 `ImportError: cannot import name 'cli' from 'pip._internal.cli.main'`。
+诊断结论为 **pip 版本混装**（坑位 98）：`pip/` 代码与 `pip-26.2.2.dist-info` 是 conda 原配
+（`_internal/cli/main.py` 定义 `main`，`entry_points` 为 `pip._internal.cli.main:main`），
+而 3 个 `Scripts/pip*.exe` 是 **pip 26.3** 的启动器（内嵌 `from ... import cli`），
+且 `pip-26.3.dist-info` 残留；`python -m pip` 走 `pip/__main__.py`，不受影响、可作修复入口。
+
+| 项 | T74 时点（史料，逐字保留） | T75 现行 |
+| :--- | :--- | :--- |
+| pip | 26.2.2 代码 / 26.3 launcher 混装，`pip.exe` 不可用 | **统一 26.2.2**；`pip.exe` 与 `python -m pip` 一致；26.3 dist-info 归档为 `.bak`（不删） |
+| mypy | 临时目录安装验证，**未污染 conda 环境** | **mypy 2.4.1 正式装入 `pyside6_nova`**；`[dev]` extra `mypy>=1.13` 满足 |
+| 验证 | 临时目录 `PYTHONPATH` 跑 strict | 环境内 `python -m mypy src/nova_ndd` → **17 文件 Success** |
+
+**修法**：`python -m pip install --ignore-installed --no-deps pip==26.2.2`
+（覆盖写、**不触发卸载**，避开坑位 96 的批量删除风险）→ 三个 launcher 统一回 `import main`；
+`pip-26.3.dist-info` 改名归档；`pip check` 无破损、`importlib.metadata.version("pip") = 26.2.2` 唯一。
+随后以修复后的 `pip.exe install mypy` 完成用户原命令。
+
+**T75 复核（真实环境）**：mypy strict **17 文件 Success** · pytest **97 passed** ·
+`check_all` **21/21** · ruff 全净 · CLI `demo`/`gate-check`/`law-check` **3/3 exit=0** ·
+证据脚本 `probe_v3_contract.py` 通过。§13.1 中「本文件 652 行」为 **T74 时点快照**，
+本节追加后自指数字不回改；§13.2 / §13.4 的「临时目录安装 / 本机 conda 环境未改动」
+同为 T74 当时事实，逐字保留，**现行口径以本节为准**。
+
+> 边界：**零** commit / push / tag / PyPI；本轮只改本机环境与工作树文档/账本，
+> `nova-ndd` 源码与测试零改动；`0.2.0` 发版仍须用户明示。
+
 ---
 
 ## 附录 A · 立项投资口径（非工程契约）
