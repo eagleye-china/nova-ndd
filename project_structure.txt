@@ -1,0 +1,51 @@
+nova-ndd/                          # NDD 治理核心（V3.0 法源落地 · 2026-12-09 时点快照）
+├── .github/
+│   ├── FUNDING.yml
+│   └── workflows/
+│       ├── ci.yml                # 权威门禁：ruff + mypy strict + check_all（含 pytest）
+│       └── publish.yml           # OIDC Trusted Publishing（发版归人工决策）
+├── .pre-commit-config.yaml       # 早失败：ruff + check_all --fast
+├── CHANGELOG.md
+├── HOW_TO_PUBLISH.md
+├── LICENSE
+├── README.md / README_zh.md
+├── project_structure.txt
+├── pyproject.toml                # dependencies = [] / [dev] / [gui] PySide6>=6.12.0
+├── docs/
+│   ├── NDD-企业级旗舰版终极落地方案.md   # ★ 唯一工程法源（V3.0 Ultimate）
+│   ├── MDD-Studio意念驱动开发企业立项书.html  # 史料原件（逐字不回改）
+│   └── NDD-企业级旗舰版最终落地实施方案.md    # 史料原件（逐字不回改）
+├── scripts/
+│   └── check_all.py              # 20 项静态检查 + 全量 pytest + 法源链校验
+├── src/nova_ndd/
+│   ├── __init__.py               # 公开面 38 项
+│   ├── __about__.py              # __version__ = 0.1.0（升版归发布决策）
+│   ├── cli.py                    # demo / verify / gate-check / law-check
+│   ├── main.py                   # 离线全链路 demo 入口
+│   ├── core/                     # 纯标准库，零内部依赖
+│   │   ├── errors.py
+│   │   ├── intent.py             # IntentVector / Boundary（零治理字段）
+│   │   ├── verdict.py            # GateVerdict / R0-R3 / 四态 / G1-G8
+│   │   ├── stack.py              # IntentStack 消歧（四类缺陷已修正）
+│   │   ├── audit.py              # SQLite WORM 哈希链 + verify()
+│   │   ├── gate.py               # GATE-4 短路 + ExecutionGuard
+│   │   └── __init__.py
+│   ├── adapters/
+│   │   ├── base.py               # SignalSource / SignalFrame / Heartbeat
+│   │   ├── mock.py               # MockSource
+│   │   ├── fallback.py           # ≤100ms 降级到 IDD
+│   │   └── __init__.py
+│   └── integrations/
+│       ├── registry.py           # 真实仓登记 + 未立项仓保留名
+│       └── __init__.py
+└── tests/                        # 97 条 pytest
+    ├── conftest.py
+    ├── test_intent.py
+    ├── test_stack.py
+    ├── test_gate.py
+    ├── test_audit.py
+    ├── test_adapters.py
+    ├── test_integrations.py
+    └── test_cli.py
+
+注：脚手架空壳 `src/nova_ndd/qml/main.qml` 与 `qml/` 目录已于 T0 退场。

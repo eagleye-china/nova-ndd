@@ -1,0 +1,16 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ndd-ruff
+        name: nova-ndd ruff
+        entry: python -m ruff check src tests scripts
+        language: system
+        pass_filenames: false
+        stages: [pre-commit]
+
+      - id: ndd-fast-gate
+        name: nova-ndd fast gate (law chain + structure)
+        entry: python scripts/check_all.py --fast
+        language: system
+        pass_filenames: false
+        stages: [pre-commit]

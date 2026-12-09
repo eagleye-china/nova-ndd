@@ -1,0 +1,56 @@
+# ==========================================================
+# 🚀 nova-ndd · NDD 企业级治理核心打包配置
+# 法源：docs/NDD-企业级旗舰版终极落地方案.md §8.2
+# ==========================================================
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nova-ndd"
+version = "0.2.0"
+description = "NDD (Nova-Driven Development) enterprise governance core: IntentVector, GATE-4 rule engine and WORM audit chain."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "eagleye-china", email = "zdt168@sina.cn" }]
+# 治理核心必须能在纯 Python / 无 GUI / 无网络 CI 运行：零第三方运行时依赖。
+# Qt 运行时归 pyside-orbit，仅在可选 [gui] extra 引入（地板 6.12.0）。
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.8", "mypy>=1.13"]
+gui = ["PySide6>=6.12.0"]
+
+[project.scripts]
+nova-ndd = "nova_ndd.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/eagleye-china/nova-ndd"
+Repository = "https://github.com/eagleye-china/nova-ndd"
+Issues = "https://github.com/eagleye-china/nova-ndd/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# 脚手架的 qml/ 空壳已退场；本包为纯 Python，无 package-data。
+[tool.setuptools.package-data]
+"nova_ndd" = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "C4", "SIM"]
+ignore = ["N802", "E501"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+ignore_missing_imports = true
+exclude = ["^tests/", "^scripts/"]

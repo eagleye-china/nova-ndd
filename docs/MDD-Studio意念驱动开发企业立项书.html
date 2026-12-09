@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MDD-Studio 意念驱动开发平台 · 企业级旗舰版立项书</title>
+<style>
+:root{
+  --bg:#070b18;--bg2:#0c1226;--card:#111932;--card2:#16204a;
+  --line:#23305e;--txt:#e6ecff;--sub:#93a4d4;--dim:#6579ad;
+  --cy:#38e8ff;--cy2:#00b4d8;--vi:#8b6cff;--am:#ffc145;--rd:#ff5f7a;--gn:#3ee6a8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:radial-gradient(1200px 700px at 12% -8%,#16224d 0%,transparent 55%),
+             radial-gradient(900px 600px at 100% 0%,#2a1352 0%,transparent 50%),
+             var(--bg);
+  color:var(--txt);
+  font-family:"PingFang SC","Microsoft YaHei","WenQuanYi Micro Hei",-apple-system,"Segoe UI",sans-serif;
+  line-height:1.75;font-size:15px;padding-bottom:60px;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+
+/* ── HERO ── */
+.hero{padding:56px 0 34px;text-align:center;position:relative}
+.badge{display:inline-block;font-size:12px;letter-spacing:.18em;color:var(--cy);
+  border:1px solid rgba(56,232,255,.4);border-radius:99px;padding:5px 16px;
+  background:rgba(56,232,255,.07);margin-bottom:20px}
+.hero h1{font-size:38px;line-height:1.25;font-weight:800;letter-spacing:-.5px;
+  background:linear-gradient(92deg,#fff 10%,var(--cy) 48%,var(--vi) 92%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero h2{font-size:17px;font-weight:500;color:var(--sub);margin-top:12px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
+.meta span{font-size:12.5px;color:var(--sub);background:var(--card);
+  border:1px solid var(--line);border-radius:8px;padding:6px 13px}
+.meta b{color:var(--cy);font-weight:600}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:50;background:rgba(7,11,24,.88);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--line);margin-bottom:34px}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:9px 18px}
+nav a{white-space:nowrap;font-size:13px;color:var(--sub);text-decoration:none;
+  padding:6px 12px;border-radius:7px;transition:.2s}
+nav a:hover{color:var(--cy);background:rgba(56,232,255,.1)}
+
+/* ── SECTION ── */
+section{margin-bottom:44px;scroll-margin-top:70px}
+h3.sec{font-size:21px;font-weight:700;display:flex;align-items:center;gap:11px;margin-bottom:6px}
+h3.sec i{font-style:normal;font-size:13px;font-weight:700;color:#060a16;
+  background:linear-gradient(135deg,var(--cy),var(--vi));border-radius:7px;
+  padding:3px 9px;letter-spacing:.05em}
+.secnote{color:var(--dim);font-size:13.5px;margin:0 0 18px}
+h4{font-size:15.5px;font-weight:700;color:#fff;margin:22px 0 10px;
+  padding-left:11px;border-left:3px solid var(--cy)}
+p{margin-bottom:11px;color:#d5deff}
+ul,ol{margin:0 0 12px 20px}
+li{margin-bottom:7px;color:#d5deff}
+strong{color:#fff}
+em{color:var(--am);font-style:normal;font-weight:600}
+code{font-family:"SF Mono",Consolas,Menlo,monospace;font-size:12.5px;
+  background:rgba(56,232,255,.1);color:var(--cy);padding:1.5px 6px;border-radius:5px}
+
+.card{background:linear-gradient(160deg,var(--card),var(--bg2));
+  border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}.hero h1{font-size:28px}}
+
+.kv{display:flex;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.kv:last-child{border:0}
+.kv b{flex:0 0 122px;color:var(--cy);font-size:13.5px;font-weight:600}
+.kv span{color:#d5deff;font-size:14px}
+
+pre{background:#080d1e;border:1px solid var(--line);border-radius:12px;
+  padding:16px 18px;overflow-x:auto;font-size:12.5px;line-height:1.7;
+  font-family:"SF Mono",Consolas,Menlo,monospace;color:#c9d6ff;margin-bottom:14px}
+.k{color:#c792ea}.s{color:#8ce99a}.n{color:#ffb86c}.c{color:#5c6f9e}.b{color:var(--cy)}
+
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-bottom:14px}
+th{background:rgba(56,232,255,.09);color:var(--cy);font-weight:700;
+  text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid rgba(35,48,94,.6);color:#d5deff;vertical-align:top}
+tr:hover td{background:rgba(139,108,255,.06)}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.tblwrap table{margin:0}
+
+.tag{display:inline-block;font-size:11.5px;padding:2px 9px;border-radius:6px;font-weight:700;white-space:nowrap}
+.t-g{background:rgba(62,230,168,.15);color:var(--gn);border:1px solid rgba(62,230,168,.35)}
+.t-a{background:rgba(255,193,69,.15);color:var(--am);border:1px solid rgba(255,193,69,.35)}
+.t-r{background:rgba(255,95,122,.15);color:var(--rd);border:1px solid rgba(255,95,122,.38)}
+.t-c{background:rgba(56,232,255,.13);color:var(--cy);border:1px solid rgba(56,232,255,.35)}
+
+/* stack */
+.stack{display:flex;flex-direction:column;gap:10px}
+.layer{display:flex;gap:16px;align-items:flex-start;background:var(--card);
+  border:1px solid var(--line);border-left:3px solid var(--cy);border-radius:11px;padding:14px 18px}
+.layer .id{font-size:19px;font-weight:800;color:var(--cy);flex:0 0 42px;opacity:.85}
+.layer h5{font-size:15px;font-weight:700;color:#fff;margin-bottom:3px}
+.layer p{font-size:13.5px;color:var(--sub);margin:0}
+.layer.l4{border-left-color:var(--rd);background:linear-gradient(90deg,rgba(255,95,122,.09),var(--card) 60%)}
+.layer.l4 .id{color:var(--rd)}
+
+/* roadmap */
+.road{position:relative;padding-left:30px}
+.road::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;
+  background:linear-gradient(var(--cy),var(--vi),transparent)}
+.ph{position:relative;margin-bottom:20px}
+.ph::before{content:"";position:absolute;left:-28px;top:8px;width:12px;height:12px;
+  border-radius:50%;background:var(--cy);box-shadow:0 0 0 4px rgba(56,232,255,.15)}
+.ph .t{font-size:16px;font-weight:700;color:#fff}
+.ph .t span{font-size:12px;color:var(--am);font-weight:600;margin-left:9px}
+
+.metric{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+.metric b{display:block;font-size:26px;font-weight:800;
+  background:linear-gradient(135deg,var(--cy),var(--vi));-webkit-background-clip:text;
+  background-clip:text;-webkit-text-fill-color:transparent;line-height:1.2}
+.metric span{font-size:12.5px;color:var(--sub)}
+
+.callout{border-radius:12px;padding:16px 18px;margin:16px 0;font-size:14px;
+  background:linear-gradient(120deg,rgba(255,95,122,.12),rgba(255,193,69,.05));
+  border:1px solid rgba(255,95,122,.32)}
+.callout b{color:var(--rd)}
+.quote{border-left:3px solid var(--vi);background:rgba(139,108,255,.08);
+  padding:18px 20px;border-radius:0 12px 12px 0;font-size:15.5px;color:#e8ecff;font-style:italic}
+footer{text-align:center;color:var(--dim);font-size:12.5px;padding-top:26px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<header class="hero wrap">
+  <div class="badge">ENTERPRISE FLAGSHIP PROPOSAL · V1.0</div>
+  <h1>MDD-Studio<br>意念驱动开发平台</h1>
+  <h2>Mind / Volition-Driven Development · 意图驱动开发（IDD）的下一代工程范式</h2>
+  <div class="meta">
+    <span>编制：<b>小诺 · XIAONUO LABS</b></span>
+    <span>版本：<b>V1.0 立项评审稿</b></span>
+    <span>定位：<b>企业级旗舰版</b></span>
+    <span>建议周期：<b>18 个月 / 4 阶段</b></span>
+    <span>密级：<b>内部·决策层</b></span>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="#s1">01 范式定位</a>
+  <a href="#s2">02 参考架构</a>
+  <a href="#s3">03 Intent Vector Schema</a>
+  <a href="#s4">04 L4 门控规则</a>
+  <a href="#s5">05 试点路线图</a>
+  <a href="#s6">06 投资与收益</a>
+  <a href="#s7">07 组织与治理</a>
+  <a href="#s8">08 风险清单</a>
+  <a href="#s9">09 立项决议</a>
+</div></nav>
+
+<div class="wrap">
+
+<!-- 01 -->
+<section id="s1">
+  <h3 class="sec"><i>01</i>范式定位：从“说清楚”到“想清楚”</h3>
+  <p class="secnote">MDD 不是让人脑直连数据库，而是把“决断”从键盘与提示词中剥离，变成可解码、可治理、可审计的企业意图总线。</p>
+
+  <div class="tblwrap"><table>
+    <tr><th>维度</th><th>IDD 意图驱动开发</th><th>MDD 意念驱动开发（旗舰）</th></tr>
+    <tr><td>输入介质</td><td>自然语言 / 结构化 Spec</td><td>神经 / 肌电 / 生理 Token → 意图向量</td></tr>
+    <tr><td>人的角色</td><td>意图定义者</td><td><em>意念决断者（Volition Owner）</em></td></tr>
+    <tr><td>消除的摩擦</td><td>“怎么写”</td><td>“怎么写” + “怎么说”</td></tr>
+    <tr><td>歧义处理</td><td>多轮对话澄清</td><td>意图栈 + 置信度 + 二次意念确认</td></tr>
+    <tr><td>执行主体</td><td>AI Agent</td><td>解码器 + Planner + 软件 / 具身 Agent</td></tr>
+    <tr><td>安全模型</td><td>代码评审 + CI 门禁</td><td><span class="tag t-r">L4 伦理门控</span> + 人类最终开关</td></tr>
+    <tr><td>交互延迟</td><td>小时 ~ 天</td><td>120 ~ 300 ms（交互级）</td></tr>
+    <tr><td>核心资产</td><td>意图库 + 约束库</td><td>意图向量库 + 个人神经校准基线</td></tr>
+  </table></div>
+
+  <div class="quote">IDD 让 AI 听懂人话；MDD 让 AI 听懂人“还没说出口的那一下念头”——但开关永远在人大脑里。</div>
+</section>
+
+<!-- 02 -->
+<section id="s2">
+  <h3 class="sec"><i>02</i>旗舰参考架构：六层栈</h3>
+  <p class="secnote">分层铁律：人脑只出 Volition，解码层只出 What &amp; Why，Agent 层只做 How，治理层握有 Boundary &amp; Audit。</p>
+
+  <div class="stack">
+    <div class="layer"><div class="id">L0</div><div>
+      <h5>生物信号层 Bio-Signal Plane</h5>
+      <p>侵入式柔性电极 / 运动皮层阵列（解码“拿杯水”级目标，不解码每根手指轨迹）；非侵入式 EEG 头环 + 腕带 EMG·IMU·PPG。原始信号经 LMM（大型运动单元模型）转为神经 Token。</p>
+    </div></div>
+    <div class="layer"><div class="id">L1</div><div>
+      <h5>意图解码层 Intent Decoder</h5>
+      <p>神经 Token → Intent Vector（目标对象 / 动作类型 / 约束强度 / 置信度 / 紧急度）。融合生理上下文（注意力、疲劳、情绪权重），端侧推理先行。<em>解码结果 ≠ 执行指令</em>，必须上送 L4。</p>
+    </div></div>
+    <div class="layer"><div class="id">L2</div><div>
+      <h5>意图编排层 Volition Orchestrator</h5>
+      <p>把念头富化为 MRI（Machine-Readable Intent）：Purpose / Context / Means / Boundary / Fallback。挂接企业本体、API 契约、架构规则、合规标签；连续念头做“意图栈”消歧。</p>
+    </div></div>
+    <div class="layer"><div class="id">L3</div><div>
+      <h5>Agent 执行层 How-Layer</h5>
+      <p>Planner Agent 拆 Tool Call / Service Chain；Coding Agent 出代码·测试·迁移脚本（复用 IDD 验证门禁）；Embodied Agent（VLA/BAM）做路径、避障、抓取。Agent 不知人“怎么想”，只知人“决断什么”。</p>
+    </div></div>
+    <div class="layer l4"><div class="id">L4</div><div>
+      <h5>治理与伦理门控 Governance Gate <span class="tag t-r">旗舰核心</span></h5>
+      <p>Human-Intent Final Switch、能力边界注册表、全链审计存证、模型漂移在线校准（校准权归人）。企业级与 Demo 的分水岭就在这一层。</p>
+    </div></div>
+    <div class="layer"><div class="id">L5</div><div>
+      <h5>神经反馈环 Neuro-Feedback Loop</h5>
+      <p>AR / 触觉 / 语音把执行结果回灌大脑，形成“意念鸿沟”（Intention–Action Latency）SLO：&lt;300ms 可用，&lt;120ms 沉浸级；康复场景借感官回灌促神经重塑。</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section id="s3">
+  <h3 class="sec"><i>03</i>Intent Vector Schema（IVS 1.0）</h3>
+  <p class="secnote">全平台唯一意图数据契约。任何念头被解码后必须落入此结构，否则不得进入 L2。</p>
+
+  <pre><span class="c">// IntentVector —— MDD 平台核心数据契约  v1.0</span>
+<span class="k">message</span> <span class="b">IntentVector</span> {
+  <span class="k">string</span>   intent_id        = <span class="n">1</span>;  <span class="c">// UUID，全链追溯主键</span>
+  <span class="k">string</span>   volition_owner   = <span class="n">2</span>;  <span class="c">// 意念主体（员工ID + 校准基线版本）</span>
+
+  <span class="c">// —— 意图本体（What &amp; Why） ——</span>
+  <span class="k">IntentClass</span>  intent_class = <span class="n">3</span>;  <span class="c">// QUERY|NAVIGATE|EDIT|DEPLOY|TRANSACT|DESTROY</span>
+  <span class="k">string</span>       target_ref   = <span class="n">4</span>;  <span class="c">// 目标对象：服务/资源/API/产线设备 URN</span>
+  <span class="k">string</span>       objective    = <span class="n">5</span>;  <span class="c">// 自然语言富化后的目的陈述</span>
+  <span class="k">Boundary</span>     boundary     = <span class="n">6</span>;  <span class="c">// 允许的影响半径、预算、时间窗、数据等级</span>
+
+  <span class="c">// —— 解码置信（L1 输出，L4 决策依据） ——</span>
+  <span class="k">float</span>    confidence       = <span class="n">7</span>;  <span class="c">// 0.0~1.0 解码置信度</span>
+  <span class="k">float</span>    stability        = <span class="n">8</span>;  <span class="c">// 信号稳定性（抖动/伪迹抑制后）</span>
+  <span class="k">float</span>    urgency          = <span class="n">9</span>;  <span class="c">// 紧急度，影响排队与超时策略</span>
+  <span class="k">Context</span>  physio_ctx       = <span class="n">10</span>; <span class="c">// 注意力/疲劳/情绪向量（本地，不出端）</span>
+
+  <span class="c">// —— 栈与会话 ——</span>
+  <span class="k">string</span>   intent_stack_id  = <span class="n">11</span>; <span class="c">// 连续念头归栈，防误触与语义漂移</span>
+  <span class="k">int32</span>    stack_depth      = <span class="n">12</span>;
+
+  <span class="c">// —— 治理（L4 写入，不可由 L1/L3 修改） ——</span>
+  <span class="k">RiskTier</span>     risk_tier    = <span class="n">13</span>; <span class="c">// R0|R1|R2|R3</span>
+  <span class="k">GateDecision</span> gate         = <span class="n">14</span>; <span class="c">// AUTO|CONFIRM|PROPOSAL|BLOCK</span>
+  <span class="k">bytes</span>        audit_hash   = <span class="n">15</span>; <span class="c">// 信号摘要+向量+决策 的链式哈希</span>
+  <span class="k">int64</span>        latency_ms   = <span class="n">16</span>; <span class="c">// 端到端意念鸿沟耗时</span>
+}
+
+<span class="k">message</span> <span class="b">Boundary</span> {
+  <span class="k">repeated</span> <span class="k">string</span> allow_env    = <span class="n">1</span>; <span class="c">// 允许环境：dev/staging/prod</span>
+  <span class="k">double</span>  budget_ceiling       = <span class="n">2</span>; <span class="c">// 资金/算力上限</span>
+  <span class="k">int32</span>   time_window_sec      = <span class="n">3</span>; <span class="c">// 有效时间窗</span>
+  <span class="k">string</span>  data_class           = <span class="n">4</span>; <span class="c">// L1~L4 数据等级</span>
+  <span class="k">bool</span>    allow_side_effect    = <span class="n">5</span>; <span class="c">// 是否允许不可逆副作用</span>
+}</pre>
+
+  <h4>字段写入权限矩阵（防越权自证）</h4>
+  <div class="tblwrap"><table>
+    <tr><th>字段组</th><th>L1 解码</th><th>L2 编排</th><th>L3 执行</th><th>L4 治理</th></tr>
+    <tr><td>目标 / 目的 / 约束</td><td><span class="tag t-a">建议</span></td><td><span class="tag t-g">写入</span></td><td>—</td><td>只读</td></tr>
+    <tr><td>置信度 / 稳定性 / 生理上下文</td><td><span class="tag t-g">写入</span></td><td>只读</td><td>—</td><td>只读</td></tr>
+    <tr><td>风险等级 / 门控决策</td><td>—</td><td>—</td><td>—</td><td><span class="tag t-g">独占写入</span></td></tr>
+    <tr><td>audit_hash / latency_ms</td><td>—</td><td>—</td><td>上报</td><td><span class="tag t-g">封存</span></td></tr>
+  </table></div>
+  <p style="font-size:13.5px;color:var(--sub)">要点：<strong>Agent 永远无法提升自己的风险等级或改写门控结果</strong>——治理字段单向写入，是整条链不可被 AI 自我豁免的根。</p>
+</section>
+
+<!-- 04 -->
+<section id="s4">
+  <h3 class="sec"><i>04</i>L4 门控规则引擎（GATE-4）</h3>
+  <p class="secnote">规则优先级自上而下，命中即返回，不做“加权平均”——安全决策不允许被平均掉。</p>
+
+  <div class="tblwrap"><table>
+    <tr><th>#</th><th>规则</th><th>触发条件</th><th>处置</th></tr>
+    <tr><td>R1</td><td>不可逆硬拦截</td><td>intent_class ∈ {DESTROY, TRANSACT} ∧ allow_side_effect = true</td><td><span class="tag t-r">BLOCK</span> 除非双因子意念确认</td></tr>
+    <tr><td>R2</td><td>生产环境升级</td><td>target 位于 prod ∧ boundary.allow_env 含 prod</td><td><span class="tag t-a">CONFIRM</span> 二次意念 + 口令/手势</td></tr>
+    <tr><td>R3</td><td>低置信降级</td><td>confidence &lt; 0.75 ∨ stability &lt; 0.60</td><td><span class="tag t-c">PROPOSAL</span> 转人工审批，不自动执行</td></tr>
+    <tr><td>R4</td><td>栈冲突</td><td>同一 stack 内出现语义相反的顶层意图</td><td><span class="tag t-r">BLOCK</span> 清空意图栈并要求重述</td></tr>
+    <tr><td>R5</td><td>越权影响半径</td><td>影响资源数 &gt; 角色配额 ∨ budget 超 ceiling</td><td><span class="tag t-r">BLOCK</span> + 安全工单</td></tr>
+    <tr><td>R6</td><td>生理状态熔断</td><td>疲劳指数超阈值 ∨ 注意力骤降（连续 3 帧）</td><td><span class="tag t-a">CONFIRM</span> 强制冷却 60s</td></tr>
+    <tr><td>R7</td><td>漂移异常</td><td>与本人校准基线偏差 &gt; 3σ</td><td><span class="tag t-c">PROPOSAL</span> + 触发重校准流程</td></tr>
+    <tr><td>R8</td><td>白名单直通</td><td>R0 级（查询 / 导航 / 只读分析）∧ 全部前述未命中</td><td><span class="tag t-g">AUTO</span> 直接执行</td></tr>
+  </table></div>
+
+  <h4>风险分级与能力边界</h4>
+  <div class="grid2">
+    <div class="card">
+      <div class="kv"><b><span class="tag t-g">R0 只读</span></b><span>查询、导航、日志检索、只读分析 → 允许 AUTO</span></div>
+      <div class="kv"><b><span class="tag t-c">R1 可逆写</span></b><span>草稿编辑、非生产配置、测试用例生成 → AUTO + 全程可回滚</span></div>
+    </div>
+    <div class="card">
+      <div class="kv"><b><span class="tag t-a">R2 有影响</span></b><span>生产部署、数据变更、设备动作 → 强制 CONFIRM</span></div>
+      <div class="kv"><b><span class="tag t-r">R3 不可逆</span></b><span>资金划转、批量删除、物理高危 → 双因子意念 + 双人会签</span></div>
+    </div>
+  </div>
+
+  <div class="callout"><b>人类最终开关（Human-Intent Final Switch）：</b>任何 R2/R3 意图在 L4 之外不存在执行路径——包括运维后门、紧急通道与 AI 自愈流程。开关的关闭动作本身不依赖任何模型推理。</div>
+
+  <h4>审计链结构</h4>
+  <pre>audit_hash(n) = SHA256( audit_hash(n-1) ‖ signal_digest ‖ intent_vector ‖ gate_decision ‖ executor_receipt )
+
+<span class="c"># 每笔意图落 4 类不可篡改记录，保留期 ≥ 3 年（金融/医疗 ≥ 5 年）</span>
+<span class="b">①</span> 信号摘要（端侧生成，原始神经数据不出端、不入库）
+<span class="b">②</span> 意图向量快照（含置信度与生理上下文哈希）
+<span class="b">③</span> L4 决策树（命中规则号、否决理由、确认因子）
+<span class="b">④</span> 执行回执（Tool Call 序列、耗时、结果与回滚点）</pre>
+</section>
+
+<!-- 05 -->
+<section id="s5">
+  <h3 class="sec"><i>05</i>试点路线图：18 个月四阶段</h3>
+  <p class="secnote">原则：先做“高价值低风险”的只读闭环，把 L4 门控打磨到可审计，再逐步放开影响半径。</p>
+
+  <div class="road">
+    <div class="ph"><div class="t">P0 · 沙盒验证<span>2027 Q2 · 3 个月 · 预算 480 万</span></div>
+      <div class="card">
+        <ul>
+          <li><strong>目标：</strong>跑通 L0→L5 全链，不接任何生产系统</li>
+          <li><strong>交付：</strong>IVS 1.0 契约、端侧解码 SDK、GATE-4 规则引擎 v0.1、审计链原型</li>
+          <li><strong>场景：</strong>只读意图——“念头查线上错误日志”“念头切监控视图”</li>
+          <li><strong>验收：</strong>意图解码准确率 ≥ 85%，端到端 P95 &lt; 400ms，误触发率 &lt; 1/千次</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ph"><div class="t">P1 · 研发试点<span>2027 Q3–Q4 · 6 个月 · 预算 1,600 万</span></div>
+      <div class="card">
+        <ul>
+          <li><strong>目标：</strong>MDD-Studio 接入 1 条产品线（30–50 名架构师 / 高级工程师）</li>
+          <li><strong>场景：</strong>意图风暴 → Intent Tree → Issue 自动生成 → Agent 写代码 → 人审合入</li>
+          <li><strong>关键动作：</strong>个人神经基线建档、R0/R1 权限放开、与现有 IDD 意图库双向映射</li>
+          <li><strong>验收：</strong>AI 代码生成率 &gt; 60%，<em>意图返工率 &lt; 15%</em>，单需求交付周期 −30%</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ph"><div class="t">P2 · 跨场景扩面<span>2028 Q1–Q2 · 6 个月 · 预算 2,400 万</span></div>
+      <div class="card">
+        <ul>
+          <li><strong>目标：</strong>从软件研发扩到 MDD-Ops（工业巡检 / 具身设备）与 MDD-Care（康复训练）双场景</li>
+          <li><strong>关键动作：</strong>R2 权限受控开通、双因子确认规模化、模型漂移在线校准平台、合规认证启动</li>
+          <li><strong>验收：</strong>R2 意图零越权事故，门控拦截准确率 ≥ 99.5%，意念鸿沟 P95 &lt; 200ms</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ph"><div class="t">P3 · 平台化与生态<span>2028 Q3 · 3 个月 · 预算 1,200 万</span></div>
+      <div class="card">
+        <ul>
+          <li><strong>目标：</strong>MDD 能力中台化，对外开放 IVS 契约与门控 SDK</li>
+          <li><strong>交付：</strong>意图向量库、能力边界注册表产品化、审计合规白皮书、行业联盟共建</li>
+          <li><strong>验收：</strong>3 个以上业务单元复用，意图资产复用率 &gt; 40%，通过第三方安全与伦理评估</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 -->
+<section id="s6">
+  <h3 class="sec"><i>06</i>投资与收益测算</h3>
+  <div class="grid3" style="margin-bottom:16px">
+    <div class="metric"><b>5,680 万</b><span>18 个月总投入（含硬件与合规）</span></div>
+    <div class="metric"><b>14–22 个月</b><span>预期静态回收期</span></div>
+    <div class="metric"><b>2.6×</b><span>36 个月投入产出比（保守口径）</span></div>
+  </div>
+
+  <div class="tblwrap"><table>
+    <tr><th>投入项</th><th>金额（万元）</th><th>说明</th></tr>
+    <tr><td>神经信号硬件与标定</td><td>1,050</td><td>研发团队头环 / 腕带 / 高通道采集设备 + 个体标定</td></tr>
+    <tr><td>解码模型与算力</td><td>1,320</td><td>LMM 训练、端侧推理优化、私有化算力集群</td></tr>
+    <tr><td>平台工程（L2–L4）</td><td>1,860</td><td>编排引擎、GATE-4、审计链、权限与合规中台</td></tr>
+    <tr><td>合规·伦理·法务</td><td>680</td><td>生物数据合规、伦理审查、认证与保险</td></tr>
+    <tr><td>组织与变革管理</td><td>770</td><td>培训、神经基线建档、专职治理岗位</td></tr>
+  </table></div>
+
+  <h4>收益来源（结构性，非节省人头）</h4>
+  <div class="grid2">
+    <div class="card">
+      <div class="kv"><b>意图传递损耗</b><span>需求从人脑到代码的信息衰减，是本范式真正消灭的成本项</span></div>
+      <div class="kv"><b>交付周期压缩</b><span>架构意图直达 Issue 与实现，评审轮次下降</span></div>
+    </div>
+    <div class="card">
+      <div class="kv"><b>高危操作质量</b><span>门控 + 全链审计，把“凭手感”变成“可追溯决断”</span></div>
+      <div class="kv"><b>意图资产沉淀</b><span>意图向量库成为可复用的企业级数据资产</span></div>
+    </div>
+  </div>
+  <p style="font-size:13px;color:var(--dim);margin-top:8px">※ 测算为立项口径模型，实际值需以 P0 沙盒实测的解码准确率与返工率校准后重算。</p>
+</section>
+
+<!-- 07 -->
+<section id="s7">
+  <h3 class="sec"><i>07</i>组织与治理设计</h3>
+  <div class="tblwrap"><table>
+    <tr><th>角色</th><th>职责</th><th>关键权力</th></tr>
+    <tr><td>Volition Owner</td><td>意念主体，对发出的意图负责</td><td>发起、撤回、确认</td></tr>
+    <tr><td>神经基线管理员</td><td>建档、重校准、漂移处置</td><td>可暂停某人解码权限</td></tr>
+    <tr><td>Gate Keeper（治理委员会）</td><td>维护能力边界注册表与 GATE-4 规则</td><td><em>唯一可修改门控规则的主体</em></td></tr>
+    <tr><td>意图审计官</td><td>审计链抽查、事故复盘、举证</td><td>调阅全链记录</td></tr>
+    <tr><td>Agent 平台组</td><td>L3 规划 / 编码 / 具身 Agent</td><td>无治理字段写权限</td></tr>
+  </table></div>
+  <div class="callout"><b>权责铁律：</b>游戏规则制定者（Gate Keeper）与游戏参与者（Agent 平台组、Volition Owner）组织隔离；任何 AI 系统不得进入治理委员会，也不得拥有规则提案的自动通过权。</div>
+</section>
+
+<!-- 08 -->
+<section id="s8">
+  <h3 class="sec"><i>08</i>风险清单与缓释</h3>
+  <div class="tblwrap"><table>
+    <tr><th>风险</th><th>等级</th><th>缓释措施</th></tr>
+    <tr><td>误解码导致误操作</td><td><span class="tag t-r">高</span></td><td>置信度门限 + 意图栈消歧 + R2/R3 强制双因子；原始信号端侧留存供复盘</td></tr>
+    <tr><td>生物特征数据泄露</td><td><span class="tag t-r">高</span></td><td>原始神经数据不出端、只上传摘要；生物特征不可逆哈希；独立加密域</td></tr>
+    <tr><td>意念疲劳与认知负荷</td><td><span class="tag t-a">中</span></td><td>单日意念操作配额、疲劳熔断（R6）、强制冷却与降级为 IDD 交互</td></tr>
+    <tr><td>模型漂移与个体退化</td><td><span class="tag t-a">中</span></td><td>3σ 漂移检测 + 季度重校准；性能回退自动切回键盘/语音通道</td></tr>
+    <tr><td>伦理与用工争议</td><td><span class="tag t-a">中</span></td><td>完全自愿参与、可随时退出且不影响绩效、伦理委员会一票否决</td></tr>
+    <tr><td>合规与医疗器械边界</td><td><span class="tag t-a">中</span></td><td>MDD-Care 独立走医疗器械认证路径，与研发/工业场景数据物理隔离</td></tr>
+    <tr><td>组织抵触与“被监控感”</td><td><span class="tag t-c">低-中</span></td><td>生理上下文仅本地推理、不做绩效分析，写入员工数据授权协议</td></tr>
+  </table></div>
+</section>
+
+<!-- 09 -->
+<section id="s9">
+  <h3 class="sec"><i>09</i>提请决议事项</h3>
+  <div class="card">
+    <div class="kv"><b>01 立项</b><span>批准 MDD-Studio 旗舰项目立项，首期释放 P0 沙盒预算 480 万元</span></div>
+    <div class="kv"><b>02 治理</b><span>成立 Gate Keeper 治理委员会，授予能力边界注册表与 GATE-4 规则唯一修订权</span></div>
+    <div class="kv"><b>03 红线</b><span>确认 R2/R3 意图不存在任何绕过 L4 的执行路径，含运维与应急通道</span></div>
+    <div class="kv"><b>04 合规</b><span>授权启动生物数据合规评估与伦理审查，MDD-Care 单列医疗器械认证路径</span></div>
+    <div class="kv"><b>05 评审</b><span>P0 结束后 30 日内以实测数据复核 IVS 1.0 与收益模型，再决议 P1 投入</span></div>
+  </div>
+  <div class="quote">意念驱动开发不是“用脑子写代码”，而是把决断做成可解码、可治理、可审计的企业能力——效率的上限在解码器，可信的下限在 L4。</div>
+</section>
+
+<footer>
+  MDD-Studio 企业级旗舰版立项书 · V1.0 ｜ 编制：小诺 XIAONUO LABS ｜ 本文件为方法论与立项框架，技术指标需以 P0 实测校准
+</footer>
+</div>
+</body>
+</html>
