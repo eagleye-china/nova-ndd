@@ -84,6 +84,17 @@ def _checks(fast: bool) -> list[tuple[str, bool, str]]:
         return results
 
     add("核心包可导入", True, f"v{__version__} / __all__={len(pkg.__all__)}")
+    pyproject_text = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    single_source = (
+        re.search(r"^dynamic\s*=\s*\[\s*\"version\"\s*\]", pyproject_text, re.M) is not None
+        and 'attr = "nova_ndd.__about__.__version__"' in pyproject_text
+        and re.search(r'^version\s*=\s*"', pyproject_text, re.M) is None
+    )
+    add(
+        "版本单一真相源（dynamic ↔ __about__）",
+        single_source,
+        f"__version__={__version__}；静态 version= 必须缺席",
+    )
     add("法源 G1–G8 ↔ 代码", law.rules == frozenset(RULES), f"法源={sorted(law.rules)}")
     add("法源 R0–R3 ↔ 代码", law.risks == frozenset(RISK_TIERS), f"法源={sorted(law.risks)}")
     add("法源 决策四态 ↔ 代码", law.decisions == frozenset(DECISIONS), f"法源={sorted(law.decisions)}")
@@ -95,6 +106,13 @@ def _checks(fast: bool) -> list[tuple[str, bool, str]]:
     add("integrations 在位", (SRC / "integrations" / "registry.py").is_file())
     add("脚手架 QML 空壳已退场", not (SRC / "qml" / "main.qml").exists())
     add("CLI 与 demo 入口在位", (SRC / "cli.py").is_file() and (SRC / "main.py").is_file())
+    main_text = (SRC / "main.py").read_text(encoding="utf-8")
+    add(
+        "demo 入口双模式（无包上下文可直跑）",
+        "__package__ in (None, \"\")" in main_text
+        and "sys.path.insert" in main_text
+        and "from nova_ndd.cli import main" in main_text,
+    )
     add("实测证据脚本在位", (ROOT / "scripts" / "probe_v3_contract.py").is_file())
 
     # ---- 依赖与法源口径 ----

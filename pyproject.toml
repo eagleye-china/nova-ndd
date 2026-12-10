@@ -8,7 +8,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nova-ndd"
-version = "0.2.0"
+# 版本唯一真相源：见 [tool.setuptools.dynamic]；禁止再写静态 version =。
+dynamic = ["version"]
 description = "NDD (Nova-Driven Development) enterprise governance core: IntentVector, GATE-4 rule engine and WORM audit chain."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -29,6 +30,11 @@ nova-ndd = "nova_ndd.cli:main"
 Homepage = "https://github.com/eagleye-china/nova-ndd"
 Repository = "https://github.com/eagleye-china/nova-ndd"
 Issues = "https://github.com/eagleye-china/nova-ndd/issues"
+
+# 0.2.0 发布时曾因「静态 version + __about__」双真相源漏改，导致 PyPI 产物内
+# __version__ 停留 0.1.0；改为从 __about__.py 读取，由 check_all 反向锁守住。
+[tool.setuptools.dynamic]
+version = { attr = "nova_ndd.__about__.__version__" }
 
 [tool.setuptools.packages.find]
 where = ["src"]

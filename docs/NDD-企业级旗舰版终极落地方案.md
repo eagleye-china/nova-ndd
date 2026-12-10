@@ -625,6 +625,37 @@ fa5487ddf38f634d   21944 B   docs/NDD-企业级旗舰版最终落地实施方案
 > 边界：**零** commit / push / tag / PyPI；本轮只改本机环境与工作树文档/账本，
 > `nova-ndd` 源码与测试零改动；`0.2.0` 发版仍须用户明示。
 
+
+### 13.6 T76 版本账实校准（2026-12-09 21:2x · 只追加、不回改）
+
+**会话间既成事实**：伙伴已完成 `0.2.0` 发布 —— `pyproject version=0.2.0`、
+`dist/` 内 `nova_ndd-0.2.0` wheel/sdist、commit `ea35b49 chore(release): v0.2.0`、
+tag `v0.2.0`（指向 `6079111`）、已 push `origin/main`，**PyPI 已上传 0.2.0**
+（wheel 30,430 B / sdist 33,131 B）。因此 §13.4 / §13.5 中「零 commit/push/tag/PyPI」
+「`0.2.0` 发版仍须明示」均为 **T74/T75 时点事实**，逐字保留；现行状态以本节为准。
+
+**发现的缺陷**：已上传的 0.2.0 wheel `METADATA Version: 0.2.0`，但包内
+`nova_ndd/__about__.py` 仍是 `__version__ = "0.1.0"` —— 根因是 `pyproject` 静态
+`version` 与 `__about__` **双真相源**，发布时只改了前者。PyPI 同版本不可重传，
+**只能以 `0.2.1` 修正**（属发布决策，须伙伴明示）。
+
+**工作树校准（未发布）**：
+
+| 项 | 校准后 |
+| :--- | :--- |
+| `src/nova_ndd/__about__.py` | `__version__ = "0.2.0"`（唯一真相源，docstring 记录 0.2.0 产物缺陷） |
+| `pyproject.toml` | 删静态 `version =`，改 `dynamic = ["version"]` + `[tool.setuptools.dynamic]` 的 `attr` 指向 `__about__` |
+| `scripts/check_all.py` | 新增「版本单一真相源」反向锁：静态 `version=` 必须缺席、`dynamic`/`attr` 必须在位 |
+| 门面 | README 中英 / `HOW_TO_PUBLISH.md` / `project_structure.txt` / CHANGELOG 同步现行口径 |
+
+**复核（重建 wheel）**：`METADATA Version: 0.2.0` 且 wheel 内 `__about__.py` 为 `0.2.0`；
+`check_all` **22/22**（`--fast` 21/21，静态 21 项）· pytest **97 passed** · ruff 全净 ·
+mypy strict 17 文件 Success · CLI 3/3。§13.1 的「652 行 / 187 行 / 21 项」与
+§13.2 的「21/21（`--fast` 20/20）」均为 **T74 时点快照**，本节追加后一律不回改；
+§13.3 史料哈希仍逐字未变。
+
+> 边界：**零**新 commit / push / tag / PyPI；改动全在工作树；`0.2.1` 待伙伴明示。
+
 ---
 
 ## 附录 A · 立项投资口径（非工程契约）

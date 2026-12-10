@@ -8,6 +8,9 @@
 [![Python Version](https://img.shields.io/pypi/pyversions/nova-ndd)](https://pypi.org/project/nova-ndd/)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
+> **在四层范式中的位置**：**NDD=念头** · IDD（`nova-idd`）=任务 · CDD（`nova-gui`）=规则 ·
+> `pyside-orbit`=像素。NDD 是决定「一个念头能否变为行动」的治理核心。
+
 ## 这是什么
 
 `nova-ndd` 是 NDD 范式的**治理核心**，不是脑机解码器，也不是 GUI 外壳：
@@ -51,6 +54,8 @@ pip install -e ".[gui]"              # 可选 L5 反馈（PySide6>=6.12.0）
 
 ```bash
 python -m nova_ndd.main              # 离线全链路 demo
+python -m nova_ndd.cli gate-check    # G1–G8 规则链冒烟
+python src/nova_ndd/main.py          # 源文件直跑（无需包上下文 / PYTHONPATH）
 nova-ndd demo                        # 控制台脚本同款
 nova-ndd gate-check                  # G1–G8 规则链冒烟
 nova-ndd law-check                   # 法源 ↔ 代码枚举自检
@@ -76,7 +81,7 @@ chain.close()
 ## 质量门禁
 
 ```bash
-python scripts/check_all.py           # 20 项静态检查 + 全量 pytest
+python scripts/check_all.py           # 23 项权威门禁 + 全量 pytest
 python scripts/check_all.py --fast    # pre-commit 早失败路径
 ruff check src tests scripts
 mypy src/nova_ndd                     # strict
@@ -95,8 +100,15 @@ Agent 实装、自动改写兄弟仓。未立项仓（`nova-agentic`、`nova-orb
 
 ## 版本说明
 
-`0.1.0` 是历史脚手架版本。本次把身份从「桌面脚手架」改为「NDD 治理核心」；
-升至 `0.2.0` 属**发布决策**，本轮未擅自改动版本号。
+`0.1.0` 是历史脚手架版本；`0.2.0`（2026-12-09）是首个 NDD 治理核心版，已发 PyPI + tag `v0.2.0`。
+**当前版本 `0.3.0`** —— 由维护者决定跳过从未发布的 `0.2.1` 直接升版。
+版本号由 `src/nova_ndd/__about__.py` 经 `setuptools.dynamic` 单点提供，不与 `pyproject` 各写一份。
+
+> **已发布 0.2.0 产物的已知缺陷**：wheel/sdist 内 `__about__.py` 仍是 `0.1.0`
+>（发布时只改了 `pyproject` 静态版本）。PyPI 同版本不可重传，须以新版本修正；
+> 工作树已校准，发布属决策、须维护者明示。
+
+0.3.0 实测：pytest 98 passed · ruff 净 · mypy strict 17 文件净 · `check_all` 23/23。
 
 ## 开源协议
 

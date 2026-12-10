@@ -16,10 +16,10 @@ nova-ndd/                          # NDD 治理核心（V3.0 法源落地 · 202
 │   ├── MDD-Studio意念驱动开发企业立项书.html  # 史料原件（逐字不回改）
 │   └── NDD-企业级旗舰版最终落地实施方案.md    # 史料原件（逐字不回改）
 ├── scripts/
-│   └── check_all.py              # 20 项静态检查 + 全量 pytest + 法源链校验
+│   └── check_all.py              # 21 项静态检查 + 全量 pytest + 法源链校验
 ├── src/nova_ndd/
 │   ├── __init__.py               # 公开面 38 项
-│   ├── __about__.py              # __version__ = 0.1.0（升版归发布决策）
+│   ├── __about__.py              # __version__ 唯一真相源（当前 0.2.0）
 │   ├── cli.py                    # demo / verify / gate-check / law-check
 │   ├── main.py                   # 离线全链路 demo 入口
 │   ├── core/                     # 纯标准库，零内部依赖

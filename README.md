@@ -8,6 +8,9 @@
 [![Python Version](https://img.shields.io/pypi/pyversions/nova-ndd)](https://pypi.org/project/nova-ndd/)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
+> **Where it fits**: **NDD = volition** · IDD (`nova-idd`) = task · CDD (`nova-gui`) = rules ·
+> `pyside-orbit` = pixels. NDD is the governance core that decides whether a volition may become an action.
+
 ## What this is
 
 `nova-ndd` is the **governance core** of the NDD paradigm, not a BCI decoder and not a GUI shell:
@@ -55,6 +58,8 @@ pip install -e ".[gui]"              # optional L5 feedback (PySide6>=6.12.0)
 
 ```bash
 python -m nova_ndd.main              # offline full-chain demo
+python -m nova_ndd.cli gate-check    # G1–G8 rule-chain smoke
+python src/nova_ndd/main.py          # direct script mode (no package context / PYTHONPATH)
 nova-ndd demo                        # same demo via console script
 nova-ndd gate-check                  # G1–G8 smoke test
 nova-ndd law-check                   # law-source / code enumeration check
@@ -81,7 +86,7 @@ intents become proposals that never execute.
 ## Quality gates
 
 ```bash
-python scripts/check_all.py           # 20 static checks + full pytest
+python scripts/check_all.py           # 23 authority checks + full pytest
 python scripts/check_all.py --fast    # pre-commit early-failure path
 ruff check src tests scripts
 mypy src/nova_ndd                     # strict
@@ -102,8 +107,17 @@ become dependencies.
 
 ## Version note
 
-`0.1.0` is the historical scaffold release. This work changes the identity from "desktop scaffold"
-to "NDD governance core"; bumping to `0.2.0` is a **release decision** and has not been applied here.
+`0.1.0` was the historical desktop scaffold. `0.2.0` (2026-12-09) was the first NDD
+governance-core release, published to PyPI with tag `v0.2.0`. **`0.3.0` is the current version**;
+it was chosen by the maintainer over the intermediate `0.2.1`, which was never published.
+The version is read from `src/nova_ndd/__about__.py` via `setuptools.dynamic` (single source of truth).
+
+> **Known issue in the published 0.2.0 artifact**: its wheel/sdist still embeds
+> `__version__ = "0.1.0"` (only the static `pyproject` version had been bumped).
+> PyPI does not allow re-uploading the same version, so a new version was required.
+> The working tree has been corrected and the publishing decision belongs to the maintainer.
+
+Measured for 0.3.0: pytest 98 passed · ruff clean · mypy strict 17 files clean · `check_all` 23/23.
 
 ## License
 
